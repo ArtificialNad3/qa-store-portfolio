@@ -1,0 +1,31 @@
+const quote=(name,items,coupon,status,expected)=>({name,method:'POST',path:'/api/quote',body:{items,...(coupon===undefined?{}:{coupon})},status,expected});
+const item=(id,quantity)=>({id,quantity});
+export const cases=[
+{name:'Catalog has three products',path:'/api/products',status:200,length:3},
+{name:'Search ignores case',path:'/api/products?q=COFFEE',status:200,length:1},
+{name:'Search no matches',path:'/api/products?q=zzz',status:200,length:0},
+{name:'Unknown route',path:'/api/missing',status:404},
+quote('Single beans', [item('beans',1)],'',200,{subtotal:1599,discount:0,shipping:500,total:2099,currency:'USD'}),
+quote('Multiple products',[item('beans',1),item('mug',2)],'',200,{subtotal:4099,total:4599}),
+quote('Shipping below threshold',[item('mug',3)],'',200,{shipping:500}),
+quote('Shipping exactly at threshold',[item('kit',1)],'',200,{shipping:0,total:5000}),
+quote('Shipping above threshold',[item('kit',2)],'',200,{shipping:0,total:10000}),
+quote('Discount rounds to nearest cent',[item('beans',1)],'SAVE10',200,{discount:160,total:1939}),
+quote('Shipping threshold uses pre-discount subtotal',[item('kit',1)],'SAVE10',200,{discount:500,shipping:0,total:4500}),
+quote('Quantity maximum accepted',[item('mug',10)],'',200,{subtotal:12500}),
+quote('Zero quantity rejected',[item('mug',0)],'',400),
+quote('Negative quantity rejected',[item('mug',-1)],'',400),
+quote('Fraction quantity rejected',[item('mug',1.5)],'',400),
+quote('String quantity rejected',[item('mug','1')],'',400),
+quote('Over limit rejected',[item('mug',11)],'',400),
+quote('Unknown product rejected',[item('unknown',1)],'',400),
+quote('Duplicate product rejected',[item('mug',1),item('mug',1)],'',400),
+quote('Empty cart rejected',[],'',400),
+quote('Missing items rejected',undefined,'',400),
+quote('Invalid coupon rejected',[item('mug',1)],'FREE',400),
+quote('Lowercase coupon rejected',[item('mug',1)],'save10',400),
+{name:'Malformed JSON rejected',method:'POST',path:'/api/quote',raw:'{',status:400},
+quote('Client price ignored',[{id:'beans',quantity:1,price:1}],'',200,{subtotal:1599}),
+quote('Null item rejected',[null],'',400),
+{name:'Oversized request rejected',method:'POST',path:'/api/quote',raw:'x'.repeat(10001),status:413}
+].map((c,i)=>({...c,id:'API-'+String(i+1).padStart(2,'0')}));

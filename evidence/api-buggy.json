@@ -1,0 +1,361 @@
+{
+  "timestamp": "2026-12-02T01:35:50.515Z",
+  "node": "v24.22.3",
+  "mode": "buggy",
+  "total": 27,
+  "passed": 24,
+  "results": [
+    {
+      "id": "API-01",
+      "name": "Catalog has three products",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": [
+          {
+            "id": "beans",
+            "name": "House Coffee Beans",
+            "price": 1599
+          },
+          {
+            "id": "mug",
+            "name": "Ceramic Mug",
+            "price": 1250
+          },
+          {
+            "id": "kit",
+            "name": "Brew Kit",
+            "price": 5000
+          }
+        ]
+      }
+    },
+    {
+      "id": "API-02",
+      "name": "Search ignores case",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": [
+          {
+            "id": "beans",
+            "name": "House Coffee Beans",
+            "price": 1599
+          }
+        ]
+      }
+    },
+    {
+      "id": "API-03",
+      "name": "Search no matches",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": []
+      }
+    },
+    {
+      "id": "API-04",
+      "name": "Unknown route",
+      "status": "PASS",
+      "actual": {
+        "status": 404,
+        "body": {
+          "error": "Not found"
+        }
+      }
+    },
+    {
+      "id": "API-05",
+      "name": "Single beans",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": {
+          "subtotal": 1599,
+          "discount": 0,
+          "shipping": 500,
+          "total": 2099,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "id": "API-06",
+      "name": "Multiple products",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": {
+          "subtotal": 4099,
+          "discount": 0,
+          "shipping": 500,
+          "total": 4599,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "id": "API-07",
+      "name": "Shipping below threshold",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": {
+          "subtotal": 3750,
+          "discount": 0,
+          "shipping": 500,
+          "total": 4250,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "id": "API-08",
+      "name": "Shipping exactly at threshold",
+      "status": "FAIL",
+      "actual": {
+        "status": 200,
+        "body": {
+          "subtotal": 5000,
+          "discount": 0,
+          "shipping": 500,
+          "total": 5500,
+          "currency": "USD"
+        }
+      },
+      "error": "shipping: expected 0, got 500\n\n500 !== 0\n"
+    },
+    {
+      "id": "API-09",
+      "name": "Shipping above threshold",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": {
+          "subtotal": 10000,
+          "discount": 0,
+          "shipping": 0,
+          "total": 10000,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "id": "API-10",
+      "name": "Discount rounds to nearest cent",
+      "status": "FAIL",
+      "actual": {
+        "status": 200,
+        "body": {
+          "subtotal": 1599,
+          "discount": 159,
+          "shipping": 500,
+          "total": 1940,
+          "currency": "USD"
+        }
+      },
+      "error": "discount: expected 160, got 159\n\n159 !== 160\n"
+    },
+    {
+      "id": "API-11",
+      "name": "Shipping threshold uses pre-discount subtotal",
+      "status": "FAIL",
+      "actual": {
+        "status": 200,
+        "body": {
+          "subtotal": 5000,
+          "discount": 500,
+          "shipping": 500,
+          "total": 5000,
+          "currency": "USD"
+        }
+      },
+      "error": "shipping: expected 0, got 500\n\n500 !== 0\n"
+    },
+    {
+      "id": "API-12",
+      "name": "Quantity maximum accepted",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": {
+          "subtotal": 12500,
+          "discount": 0,
+          "shipping": 0,
+          "total": 12500,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "id": "API-13",
+      "name": "Zero quantity rejected",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "error": "Quantity must be an integer from 1 to 10"
+        }
+      }
+    },
+    {
+      "id": "API-14",
+      "name": "Negative quantity rejected",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "error": "Quantity must be an integer from 1 to 10"
+        }
+      }
+    },
+    {
+      "id": "API-15",
+      "name": "Fraction quantity rejected",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "error": "Quantity must be an integer from 1 to 10"
+        }
+      }
+    },
+    {
+      "id": "API-16",
+      "name": "String quantity rejected",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "error": "Quantity must be an integer from 1 to 10"
+        }
+      }
+    },
+    {
+      "id": "API-17",
+      "name": "Over limit rejected",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "error": "Quantity must be an integer from 1 to 10"
+        }
+      }
+    },
+    {
+      "id": "API-18",
+      "name": "Unknown product rejected",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "error": "Unknown or duplicate product"
+        }
+      }
+    },
+    {
+      "id": "API-19",
+      "name": "Duplicate product rejected",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "error": "Unknown or duplicate product"
+        }
+      }
+    },
+    {
+      "id": "API-20",
+      "name": "Empty cart rejected",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "error": "Cart must contain items"
+        }
+      }
+    },
+    {
+      "id": "API-21",
+      "name": "Missing items rejected",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "error": "Cart must contain items"
+        }
+      }
+    },
+    {
+      "id": "API-22",
+      "name": "Invalid coupon rejected",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "error": "Invalid coupon"
+        }
+      }
+    },
+    {
+      "id": "API-23",
+      "name": "Lowercase coupon rejected",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "error": "Invalid coupon"
+        }
+      }
+    },
+    {
+      "id": "API-24",
+      "name": "Malformed JSON rejected",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "error": "Invalid JSON"
+        }
+      }
+    },
+    {
+      "id": "API-25",
+      "name": "Client price ignored",
+      "status": "PASS",
+      "actual": {
+        "status": 200,
+        "body": {
+          "subtotal": 1599,
+          "discount": 0,
+          "shipping": 500,
+          "total": 2099,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "id": "API-26",
+      "name": "Null item rejected",
+      "status": "PASS",
+      "actual": {
+        "status": 400,
+        "body": {
+          "error": "Invalid item"
+        }
+      }
+    },
+    {
+      "id": "API-27",
+      "name": "Oversized request rejected",
+      "status": "PASS",
+      "actual": {
+        "status": 413,
+        "body": {
+          "error": "Request too large"
+        }
+      }
+    }
+  ]
+}

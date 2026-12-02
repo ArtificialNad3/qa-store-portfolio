@@ -1,0 +1,1 @@
+{"name":"qa-store-portfolio","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node app/server.js","test":"node tests/api.mjs","test:browser":"node tests/browser.mjs","test:buggy":"node tests/api.mjs --buggy"},"engines":{"node":">=22"},"devDependencies":{"playwright":"1.62.1"}}
